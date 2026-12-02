@@ -11,6 +11,9 @@ public class Triangulo extends Figura {
     public Triangulo(String color, double base, double altura, double ladoA, double ladoB, double ladoC) {
         super("Triángulo", color);
         // TODO 1: Validar que todas las medidas sean mayores a cero
+        if (base <= 0 || altura <= 0 || ladoA <= 0 || ladoB <= 0 || ladoC <= 0) {
+            throw new IllegalArgumentException("Todas las medidas del triángulo deben ser mayores que 0.");
+        }
         this.base = base;
         this.altura = altura;
         this.ladoA = ladoA;
@@ -21,12 +24,12 @@ public class Triangulo extends Figura {
     @Override
     public double calcularArea() {
         // TODO 2: Retornar (base * altura) / 2.0
-        return 0.0;
+        return (base * altura) / 2.0;
     }
 
     @Override
     public double calcularPerimetro() {
         // TODO 3: Retornar ladoA + ladoB + ladoC
-        return 0.0;
+        return ladoA + ladoB + ladoC;
     }
 }
